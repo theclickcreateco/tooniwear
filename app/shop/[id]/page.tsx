@@ -1,39 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { use, useState } from "react";
-import { ChevronRight, ArrowLeft } from "lucide-react";
+import { use, useState, useEffect } from "react";
+import { ChevronRight, ArrowLeft, Loader2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+
+interface Product {
+    id: string;
+    name: string;
+    price: number;
+    category: string;
+    description: string;
+    details: string[];
+    image: string;
+    gallery: string[];
+}
 
 export default function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
     const resolvedParams = use(params);
+    const [product, setProduct] = useState<Product | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [selectedSize, setSelectedSize] = useState("");
     const [isAdded, setIsAdded] = useState(false);
     const { addItem } = useCart();
 
-    // In a real app we'd fetch this based on params.id
-    const product = {
-        id: resolvedParams.id,
-        name: "Sun-Kissed Romper",
-        price: 2800,
-        displayPrice: "Rs. 2800",
-        category: "Rompers",
-        description: "Crafted from a breathable, 100% organic linen blend, our Sun-Kissed Romper is designed for countless summer adventures. Featuring adjustable straps, coconut shell buttons, and a relaxed fit for ultimate comfort. Gentle on the earth, gentle on skin.",
-        details: [
-            "100% Organic Linen Blend",
-            "Coconut shell buttons",
-            "Ethically made in small batches",
-            "Machine wash cold, tumble dry low"
-        ],
-        image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&q=80&w=1475&ixlib=rb-4.0.3",
-        gallery: [
-            "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&q=80&w=1475&ixlib=rb-4.0.3",
-            "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3"
-        ]
-    };
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                const res = await fetch(`/api/products/${resolvedParams.id}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    setProduct(data);
+                } else {
+                    setError("Product not found");
+                }
+            } catch (err) {
+                setError("Failed to load product details.");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProduct();
+    }, [resolvedParams.id]);
 
     const handleAddToCart = () => {
-        if (!selectedSize) return;
+        if (!product || !selectedSize) return;
         addItem({
             id: product.id,
             name: product.name,
@@ -46,6 +59,27 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
         setIsAdded(true);
         setTimeout(() => setIsAdded(false), 2000);
     };
+
+    if (loading) {
+        return (
+            <div className="bg-background min-h-[80vh] flex flex-col justify-center items-center">
+                <Loader2 className="w-10 h-10 animate-spin text-clay mb-4" />
+                <p className="text-foreground/60 tracking-wider text-sm font-sans font-medium uppercase">Loading product...</p>
+            </div>
+        );
+    }
+
+    if (error || !product) {
+        return (
+            <div className="bg-background min-h-[80vh] flex flex-col justify-center items-center text-center px-4">
+                <h1 className="text-3xl font-serif text-foreground mb-4">Oops! Product Not Found</h1>
+                <p className="text-foreground/70 mb-8 max-w-md font-sans">The product you are looking for might have been removed or is temporarily unavailable.</p>
+                <Link href="/shop" className="bg-clay hover:bg-clay/90 text-white font-semibold px-8 py-4 rounded-full text-xs uppercase tracking-widest shadow-md transition-all flex items-center">
+                    <ArrowLeft className="w-4 h-4 mr-2" /> Back to Shop
+                </Link>
+            </div>
+        );
+    }
 
     return (
         <div className="bg-background min-h-[80vh] py-12">
@@ -83,7 +117,7 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
                     <div className="flex flex-col pt-4 md:pt-10">
                         <p className="text-sm uppercase tracking-widest text-clay mb-3">{product.category}</p>
                         <h1 className="text-4xl md:text-5xl font-serif text-foreground mb-4">{product.name}</h1>
-                        <p className="text-2xl font-sans text-foreground/80 mb-8">{product.displayPrice}</p>
+                        <p className="text-2xl font-sans text-foreground/80 mb-8">Rs. {product.price}</p>
 
                         <p className="text-foreground/80 font-sans leading-relaxed mb-10">
                             {product.description}

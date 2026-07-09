@@ -1,29 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Plus, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
+
+interface Product {
+    id: string;
+    name: string;
+    price: number;
+    image: string;
+}
 
 export default function FeaturedProducts() {
-    const products = [
-        {
-            id: 1,
-            name: "Sun-Kissed Romper",
-            price: "Rs. 2800",
-            image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&q=80&w=1475&ixlib=rb-4.0.3",
-        },
-        {
-            id: 2,
-            name: "Adventure Shorts",
-            price: "Rs. 2200",
-            image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3",
-        },
-        {
-            id: 3,
-            name: "Meadow Dress",
-            price: "Rs. 3400",
-            image: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&q=80&w=1372&ixlib=rb-4.0.3",
-        }
-    ];
+    const [products, setProducts] = useState<Product[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchFeatured = async () => {
+            try {
+                const res = await fetch("/api/products");
+                if (res.ok) {
+                    const data = await res.json();
+                    setProducts(data.slice(0, 3));
+                }
+            } catch (error) {
+                console.error("Failed to load featured products", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchFeatured();
+    }, []);
+
 
     return (
         <section className="py-24 bg-[#F7F3ED] w-full border-t border-tan/30">
@@ -55,31 +64,37 @@ export default function FeaturedProducts() {
                 </div>
 
                 {/* Product Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {products.map((product) => (
-                        <div key={product.id} className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group flex flex-col p-4 border border-tan/20">
-                            <Link href={`/shop/${product.id}`} className="block relative aspect-square overflow-hidden rounded-2xl mb-4 bg-tan/20">
-                                <img
-                                    src={product.image}
-                                    alt={product.name}
-                                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                                />
-                            </Link>
-                            <div className="flex justify-between items-center px-2 pb-2">
-                                <div>
-                                    <h4 className="font-serif text-lg text-foreground font-medium">{product.name}</h4>
-                                    <p className="font-sans text-clay font-semibold">{product.price}</p>
-                                </div>
-                                <Link
-                                    href={`/shop/${product.id}`}
-                                    className="h-10 w-10 rounded-full bg-sage/20 text-sage hover:bg-sage hover:text-white flex items-center justify-center transition-colors"
-                                >
-                                    <Plus className="w-5 h-5" />
+                {loading ? (
+                    <div className="flex justify-center items-center py-12">
+                        <Loader2 className="w-8 h-8 animate-spin text-clay" />
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {products.map((product) => (
+                            <div key={product.id} className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group flex flex-col p-4 border border-tan/20">
+                                <Link href={`/shop/${product.id}`} className="block relative aspect-square overflow-hidden rounded-2xl mb-4 bg-tan/20">
+                                    <img
+                                        src={product.image}
+                                        alt={product.name}
+                                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                                    />
                                 </Link>
+                                <div className="flex justify-between items-center px-2 pb-2">
+                                    <div>
+                                        <h4 className="font-serif text-lg text-foreground font-medium">{product.name}</h4>
+                                        <p className="font-sans text-clay font-semibold">Rs. {product.price}</p>
+                                    </div>
+                                    <Link
+                                        href={`/shop/${product.id}`}
+                                        className="h-10 w-10 rounded-full bg-sage/20 text-sage hover:bg-sage hover:text-white flex items-center justify-center transition-colors"
+                                    >
+                                        <Plus className="w-5 h-5" />
+                                    </Link>
+                                </div>
                             </div>
-                        </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
+                )}
 
                 <div className="mt-16 text-center">
                     <Link href="/shop" className="inline-block border-2 border-clay text-clay hover:bg-clay hover:text-white px-8 py-3 rounded-full text-sm font-semibold uppercase tracking-widest transition-colors font-sans">

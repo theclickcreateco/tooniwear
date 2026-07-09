@@ -1,0 +1,123 @@
+[
+  {
+    "id": "1",
+    "name": "Sun-Kissed Romper",
+    "price": 2800,
+    "category": "Rompers",
+    "description": "Crafted from a breathable, 100% organic linen blend, our Sun-Kissed Romper is designed for countless summer adventures. Featuring adjustable straps, coconut shell buttons, and a relaxed fit for ultimate comfort. Gentle on the earth, gentle on skin.",
+    "details": [
+      "100% Organic Linen Blend",
+      "Coconut shell buttons",
+      "Ethically made in small batches",
+      "Machine wash cold, tumble dry low"
+    ],
+    "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&q=80&w=1475&ixlib=rb-4.0.3",
+    "gallery": [
+      "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&q=80&w=1475&ixlib=rb-4.0.3",
+      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3"
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Adventure Shorts",
+    "price": 2200,
+    "category": "Bottoms",
+    "description": "Durable yet super soft, these cotton adventure shorts are built to withstand the playground, backyard, and beyond. Designed with an elastic waistband and functional drawcord, they offer a secure, adjustable fit for your growing toddler.",
+    "details": [
+      "100% Organic Cotton Canvas",
+      "Functional drawcord",
+      "Two side pockets",
+      "Pre-shrunk for the perfect fit"
+    ],
+    "image": "https://images.unsplash.com/photo-1596870230751-eb104e0e84b8?auto=format&fit=crop&q=80&w=1587&ixlib=rb-4.0.3",
+    "gallery": [
+      "https://images.unsplash.com/photo-1596870230751-eb104e0e84b8?auto=format&fit=crop&q=80&w=1587&ixlib=rb-4.0.3",
+      "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3"
+    ]
+  },
+  {
+    "id": "3",
+    "name": "Meadow Dress",
+    "price": 3400,
+    "category": "Dresses",
+    "description": "Lightweight and flowy, the Meadow Dress features a classic empire waist and subtle embroidery details around the collar. Made from premium double-gauze organic cotton, it feels like a cloud and keeps your child cool on warm days.",
+    "details": [
+      "100% Organic Cotton Double-Gauze",
+      "Embroidery collar details",
+      "Button back closure",
+      "Breathable, airy feel"
+    ],
+    "image": "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&q=80&w=1372&ixlib=rb-4.0.3",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&q=80&w=1372&ixlib=rb-4.0.3"
+    ]
+  },
+  {
+    "id": "4",
+    "name": "Linen Explorer Set",
+    "price": 4500,
+    "category": "Sets",
+    "description": "Our coordinate set features a relaxed button-down shirt paired with matching drawcord trousers. Crafted from premium organic flax linen, this set keeps children comfortable in hot climates while offering a timeless, minimalist aesthetic.",
+    "details": [
+      "100% Premium Flax Linen",
+      "Two-piece set (Shirt & Trousers)",
+      "Coconut buttons",
+      "Softened and pre-washed"
+    ],
+    "image": "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3",
+    "gallery": [
+      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3"
+    ]
+  },
+  {
+    "id": "5",
+    "name": "Organic Basic Tee",
+    "price": 1800,
+    "category": "Tops",
+    "description": "A simple wardrobe staple made from the softest organic jersey cotton. With flatlock seams to prevent irritation against delicate skin, this basic tee is perfect for everyday layering or solo wear.",
+    "details": [
+      "95% Organic Cotton, 5% Elastane",
+      "Irritation-free flatlock seams",
+      "Ribbed crew neck",
+      "Oeko-Tex Certified dye"
+    ],
+    "image": "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3",
+    "gallery": [
+      "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3"
+    ]
+  },
+  {
+    "id": "6",
+    "name": "Cozy Knit Cardigan",
+    "price": 4200,
+    "category": "Outerwear",
+    "description": "For chilly mornings and breezy evenings, this chunk-knit cardigan is a must-have. Hand-knit from pure organic cotton yarn, it is chunky, warm, and highly breathable with a relaxed button front.",
+    "details": [
+      "100% Organic Cotton Chunky Yarn",
+      "Wood-grain details buttons",
+      "Ribbed cuffs and hem",
+      "Perfect layering piece"
+    ],
+    "image": "https://images.unsplash.com/photo-1626021272782-995a1bef154c?auto=format&fit=crop&q=80&w=1373&ixlib=rb-4.0.3",
+    "gallery": [
+      "https://images.unsplash.com/photo-1626021272782-995a1bef154c?auto=format&fit=crop&q=80&w=1373&ixlib=rb-4.0.3"
+    ]
+  },
+  {
+    "id": "7",
+    "name": "Cozy Knit Cardigan",
+    "price": 4200,
+    "category": "Outerwear",
+    "description": "For chilly mornings and breezy evenings, this chunk-knit cardigan is a must-have. Hand-knit from pure organic cotton yarn, it is chunky, warm, and highly breathable with a relaxed button front.",
+    "details": [
+      "100% Organic Cotton Chunky Yarn",
+      "Wood-grain details buttons",
+      "Ribbed cuffs and hem",
+      "Perfect layering piece"
+    ],
+    "image": "https://images.unsplash.com/photo-1626021272782-995a1bef154c?auto=format&fit=crop&q=80&w=1373&ixlib=rb-4.0.3",
+    "gallery": [
+      "https://images.unsplash.com/photo-1626021272782-995a1bef154c?auto=format&fit=crop&q=80&w=1373&ixlib=rb-4.0.3"
+    ]
+  }
+]
